@@ -2,10 +2,16 @@
 # Disposable CI container, fake token and no network. Do not enroll live agents.
 set -euo pipefail
 state="$(mktemp -d)"
-name="solidping-ha-test-$"
+name="solidping-ha-test-$BASHPID"
 profile=solidping_agent
 sudo grep -Fxq "$profile (enforce)" /sys/kernel/security/apparmor/profiles
 cleanup() {
+  local rc=$?
+  if [[ "$rc" != 0 ]]; then
+    cat "$RUNNER_TEMP/solidping-not-enrolled.log" 2>/dev/null || true
+    docker logs "$name" 2>&1 || true
+    sudo dmesg --color=never | grep 'apparmor="DENIED".*profile="solidping_agent"' | tail -30 || true
+  fi
   docker rm -f "$name" >/dev/null 2>&1 || true
   sudo rm -rf "$state"
 }
