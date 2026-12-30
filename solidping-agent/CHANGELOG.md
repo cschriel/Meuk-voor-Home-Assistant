@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.80.0.3
+
+- Add an enforced, app-specific AppArmor profile restricting execution, file access and capabilities while preserving network checks.
+- Native CI verifies profile enforcement, agent startup, health and a negative file-access test. NET_RAW remains enabled for ICMP.
+- Packaging-only change; SolidPing itself remains at 0.80.0.
+
 ## 0.80.0.2
 
 - Restore the actual upstream Docker healthcheck so Home Assistant Supervisor receives a healthy or unhealthy transition and the app does not remain on Starting indefinitely.

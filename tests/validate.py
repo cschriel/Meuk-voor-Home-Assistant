@@ -30,6 +30,11 @@ assert re.search(rf"^FROM ghcr\.io/solidping/solidping:{re.escape(upstream_versi
 assert re.search(r"^FROM --platform=\$BUILDPLATFORM golang:.*@sha256:[a-f0-9]{64} AS launcher$", docker, re.M)
 assert any(line.startswith("HEALTHCHECK ") and line.endswith('CMD ["/app/solidping", "healthcheck"]') for line in docker.splitlines())
 assert "HEALTHCHECK NONE" not in docker
+profile = Path("solidping-agent/apparmor.txt").read_text()
+assert re.search(r"^profile solidping_agent flags=\(attach_disconnected,mediate_deleted\) \{", profile, re.M)
+assert not re.search(r"^\s*(file|capability),\s*$|\bcomplain\b", profile, re.M)
+assert "owner /data/options.json r," in profile
+assert "capability net_raw," in profile
 assert f"v{upstream_version}" in Path("README.md").read_text()
 assert app["version"] in Path("README.md").read_text()
 print("Metadata passed")
