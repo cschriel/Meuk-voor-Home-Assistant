@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.80.0.2
+
+- Restore the actual upstream Docker healthcheck so Home Assistant Supervisor receives a healthy or unhealthy transition and the app does not remain on Starting indefinitely.
+- Offline agents become unhealthy instead of being stuck in Starting; online agents can become healthy. The upstream image and persistent identity remain unchanged.
+
 ## 0.80.0.1
 
 - Show the masked enrollment token on the main configuration form by default, even when empty. Clearing it after successful enrollment remains supported.
