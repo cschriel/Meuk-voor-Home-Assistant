@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+*.tmp
+solidping-agent/launcher
+solidping-agent/data/
+**/options.json
+**/agent-keys.json
+**/agent-server
+.env

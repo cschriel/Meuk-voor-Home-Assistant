@@ -1,0 +1,31 @@
+name: SolidPing Agent
+version: "0.80.0"
+slug: solidping_agent
+description: Run private SolidPing checks from your Home Assistant network.
+url: https://github.com/cschriel/Meuk-voor-Home-Assistant/tree/main/solidping-agent
+arch:
+  - amd64
+  - aarch64
+stage: experimental
+startup: services
+boot: auto
+init: true
+timeout: 30
+apparmor: true
+host_network: false
+homeassistant_api: false
+hassio_api: false
+auth_api: false
+docker_api: false
+full_access: false
+privileged:
+  - NET_RAW
+options:
+  server_url: https://solidping.io
+  agent_name: Home Assistant
+  allowed_networks: public
+schema:
+  server_url: url
+  agent_name: str(1,80)
+  enrollment_token: password?
+  allowed_networks: str(1,2048)
