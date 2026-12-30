@@ -123,3 +123,18 @@ func TestPrepareStateRootOwned(t *testing.T) {
 		t.Fatal("accepted server change with existing identity")
 	}
 }
+
+func TestClearedAndOmittedEnrollmentToken(t *testing.T) {
+	for _, raw := range []string{
+		strings.Replace(good, "spe_dummy", "", 1),
+		strings.Replace(good, `,"enrollment_token":"spe_dummy"`, "", 1),
+	} {
+		o, err := parseOptions(strings.NewReader(raw))
+		if err != nil || o.EnrollmentToken != "" {
+			t.Fatal("empty or omitted enrollment token is not accepted")
+		}
+		if strings.Contains(strings.Join(envFor(o, "/data/agent", true), "\n"), "SP_AGENT_ENROLLMENT_TOKEN") {
+			t.Fatal("empty enrollment token must not be sent on reconnect")
+		}
+	}
+}

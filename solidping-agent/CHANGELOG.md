@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.80.0.1
+
+- Show the masked enrollment token on the main configuration form by default, even when empty. Clearing it after successful enrollment remains supported.
+- Packaging-only change; SolidPing itself remains at 0.80.0.
+
 ## 0.80.0
 
 - Initial experimental Home Assistant OS package of SolidPing Agent 0.80.0.

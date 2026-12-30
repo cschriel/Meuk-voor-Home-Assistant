@@ -10,7 +10,7 @@ In **Configuration**, set:
 
 - **SolidPing server URL**: `https://solidping.io` for Cloud, or the HTTPS origin (without a path or query) of your trusted server.
 - **Agent name**: a recognizable name, e.g. Home Assistant.
-- **Enrollment token**: paste the single-use token starting with `spe_`. The option is optional after the first successful enrollment.
+- **Enrollment token**: paste the single-use token starting with `spe_`. The field is visible by default. Leave it empty after the first successful enrollment.
 - **Allowed networks**: comma-separated values such as `public,192.168.1.0/24` (replace the example with your own network). The factory setting `public` permits public targets only. Prefer exact local CIDRs; `private` allows all private ranges, and `all` allows every address. Only allow networks you administer.
 
 Save and start. In SolidPing, confirm that the new agent is online in the intended private location. Clear the enrollment token from the app configuration, save and restart. Confirm the same agent reconnects. Never include a token or app data in a support log.
@@ -23,7 +23,7 @@ No credentials or other configuration are needed for Home Assistant itself. Do n
 
 ## Upgrades and backups
 
-Use the app store's updates. The image is pinned to the upstream version and in-place agent self-update is disabled so the reported app version remains accurate. Check compatibility with your server before updating. For self-hosted servers, use a corresponding version.
+Use the app store's updates. The image is pinned to the upstream version and in-place agent self-update is disabled so the upstream agent version remains predictable. A fourth version component denotes a packaging-only revision. Check compatibility with your server before updating. For self-hosted servers, use a corresponding version.
 
 Back up the app before upgrading. Its private data and server binding contain identity information; protect backups and never share or run a restored copy and the original simultaneously. Clearing the consumed token does not revoke the identity. If the identity is lost, revoke the old agent in SolidPing, reinstall with fresh app data and enroll once. Changing the server URL with an existing identity is deliberately blocked.
 

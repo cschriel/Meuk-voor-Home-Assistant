@@ -16,12 +16,18 @@ assert all(app[k] is False for k in (
 ))
 assert not any(k in app for k in ("ports", "map", "ingress", "watchdog"))
 assert app["options"]["allowed_networks"] == "public"
-assert app["schema"]["enrollment_token"] == "password?" and "enrollment_token" not in app["options"]
+# The frontend includes optional fields when their keys exist in the merged options.
+# An empty password default keeps this field visible without making it mandatory.
+assert app["schema"]["enrollment_token"] == "password?"
+assert app["options"]["enrollment_token"] == ""
 for language in ("en", "nl"):
     translated = read(f"solidping-agent/translations/{language}.yaml")["configuration"]
     assert sorted(translated) == sorted(app["schema"])
+upstream_version = ".".join(app["version"].split(".")[:3])
+assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?", app["version"])
 docker = Path("solidping-agent/Dockerfile").read_text()
-assert re.search(rf"^FROM ghcr\.io/solidping/solidping:{re.escape(app['version'])}@sha256:[a-f0-9]{{64}}$", docker, re.M)
+assert re.search(rf"^FROM ghcr\.io/solidping/solidping:{re.escape(upstream_version)}@sha256:[a-f0-9]{{64}}$", docker, re.M)
 assert re.search(r"^FROM --platform=\$BUILDPLATFORM golang:.*@sha256:[a-f0-9]{64} AS launcher$", docker, re.M)
-assert f"v{app['version']}" in Path("README.md").read_text()
+assert f"v{upstream_version}" in Path("README.md").read_text()
+assert app["version"] in Path("README.md").read_text()
 print("Metadata passed")
