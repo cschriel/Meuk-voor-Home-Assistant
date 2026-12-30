@@ -1,0 +1,13 @@
+configuration:
+  server_url:
+    name: SolidPing server URL
+    description: HTTPS origin for SolidPing Cloud or your trusted self-hosted server.
+  agent_name:
+    name: Agent name
+    description: Display name used when enrolling this agent.
+  enrollment_token:
+    name: Enrollment token
+    description: One-time spe_ token from Private locations. Clear after successful enrollment.
+  allowed_networks:
+    name: Allowed networks
+    description: Comma-separated public, private, or canonical network prefixes. Default public; add only networks you administer.

@@ -1,0 +1,13 @@
+configuration:
+  server_url:
+    name: SolidPing-serveradres
+    description: HTTPS-adres van SolidPing Cloud of je vertrouwde eigen server.
+  agent_name:
+    name: Agentnaam
+    description: Zichtbare naam bij de eerste registratie.
+  enrollment_token:
+    name: Registratietoken
+    description: Eenmalig spe_-token uit Private locations. Wis het na geslaagde registratie.
+  allowed_networks:
+    name: Toegestane netwerken
+    description: Kommagescheiden public, private of netwerkprefixen. Standaard public; voeg uitsluitend netwerken toe die je beheert.
