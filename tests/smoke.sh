@@ -43,4 +43,14 @@ docker top "$name" -eo uid,pid,args | grep -E '^65532[[:space:]].*/app/solidping
 test "$(sudo stat -c '%u:%a' "$state/agent")" = '65532:700'
 test "$(sudo stat -c '%a' "$state/agent-server")" = '600'
 test "$(docker inspect -f '{{len .HostConfig.PortBindings}}' "$name")" = 0
-echo 'Agent-only startup, nonroot execution and private state passed'
+# A disabled healthcheck yields no state transition; the Supervisor then
+# stays at Starting. In this isolated, intentionally disconnected test the
+# real upstream probe must observe the agent's 503 and reach unhealthy.
+for _ in $(seq 1 60); do
+  health="$(docker inspect -f '{{.State.Health.Status}}' "$name")"
+  if [[ "$health" == unhealthy ]]; then break; fi
+  sleep 1
+done
+test "$health" = unhealthy
+docker inspect -f '{{range .State.Health.Log}}{{.Output}}{{end}}' "$name" | grep -q '503'
+echo 'Agent-only startup, nonroot execution, private state and real Docker health transition passed'

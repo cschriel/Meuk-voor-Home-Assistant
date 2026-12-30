@@ -28,6 +28,8 @@ assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?", app["version"])
 docker = Path("solidping-agent/Dockerfile").read_text()
 assert re.search(rf"^FROM ghcr\.io/solidping/solidping:{re.escape(upstream_version)}@sha256:[a-f0-9]{{64}}$", docker, re.M)
 assert re.search(r"^FROM --platform=\$BUILDPLATFORM golang:.*@sha256:[a-f0-9]{64} AS launcher$", docker, re.M)
+assert any(line.startswith("HEALTHCHECK ") and line.endswith('CMD ["/app/solidping", "healthcheck"]') for line in docker.splitlines())
+assert "HEALTHCHECK NONE" not in docker
 assert f"v{upstream_version}" in Path("README.md").read_text()
 assert app["version"] in Path("README.md").read_text()
 print("Metadata passed")

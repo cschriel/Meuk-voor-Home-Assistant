@@ -13,5 +13,7 @@ COPY --from=launcher /launcher /app/ha-agent-launcher
 # The app's own Supervisor data mount is root-owned. The launcher prepares only
 # its private state subdirectory and drops privileges before executing SolidPing.
 USER 0:0
-HEALTHCHECK NONE
+# Supervisor needs real Docker health transitions to leave its Starting state.
+# Use SolidPing's own loopback probe; offline agents correctly become unhealthy.
+HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=2 CMD ["/app/solidping", "healthcheck"]
 ENTRYPOINT ["/app/ha-agent-launcher"]

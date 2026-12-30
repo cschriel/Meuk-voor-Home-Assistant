@@ -1,5 +1,5 @@
 name: SolidPing Agent
-version: "0.80.0.1"
+version: "0.80.0.2"
 slug: solidping_agent
 description: Run private SolidPing checks from your Home Assistant network.
 url: https://github.com/cschriel/Meuk-voor-Home-Assistant/tree/main/solidping-agent

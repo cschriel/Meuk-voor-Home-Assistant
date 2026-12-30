@@ -8,7 +8,7 @@ A small community app store by KoningKoffie, for things that started as weekend 
 
 | App | Package | Upstream | Status |
 | --- | --- | --- | --- |
-| [SolidPing Agent](solidping-agent/) | 0.80.0.1 | [0.80.0](https://github.com/solidping/solidping/releases/tag/v0.80.0) | Experimental |
+| [SolidPing Agent](solidping-agent/) | 0.80.0.2 | [0.80.0](https://github.com/solidping/solidping/releases/tag/v0.80.0) | Experimental |
 
 The agent connects to an existing SolidPing organization; it is **not** a SolidPing server or Home Assistant integration.
 
