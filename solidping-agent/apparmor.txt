@@ -1,0 +1,72 @@
+#include <tunables/global>
+
+# HA Supervisor replaces this top-level profile name with the installed app ID.
+# Keep the profile in enforce mode. No blanket file or capability permissions.
+profile solidping_agent flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # The root launcher prepares only the app's private data, then drops to 65532.
+  capability chown,
+  capability dac_override,
+  capability fowner,
+  capability setuid,
+  capability setgid,
+  capability kill,
+  capability net_raw,
+
+  # Private agent transport and TCP/UDP/DNS/ICMP checks. No packet capture,
+  # mount, ptrace, kernel administration, host networking, or Docker socket.
+  network inet,
+  network inet6,
+  network unix,
+  network netlink,
+
+  # Docker's init forwards stop signals to the agent in the same profile.
+  signal (receive),
+  signal (send) peer=solidping_agent,
+  signal (send) peer=*_solidping_agent,
+
+  /dev/init rix,
+  /app/ r,
+  /app/ha-agent-launcher rix,
+  /app/solidping rix,
+
+  # Configuration and server binding remain root-owned. The agent can only
+  # write its own private state subdirectory and temporary files.
+  owner /data/ rw,
+  owner /data/options.json r,
+  owner /data/agent-server rw,
+  owner /data/.agent-server-* rw,
+  /data/agent/ rw,
+  /data/agent/** rwk,
+  /tmp/ rw,
+  /tmp/** rwk,
+
+  /etc/hostname r,
+  /etc/hosts r,
+  /etc/resolv.conf r,
+  /etc/nsswitch.conf r,
+  /etc/passwd r,
+  /etc/group r,
+  /etc/localtime r,
+  /etc/ssl/certs/ r,
+  /etc/ssl/certs/** r,
+  /usr/share/ca-certificates/** r,
+  /usr/share/zoneinfo/** r,
+
+  # Runtime, sockets, and read-only interface/cgroup metadata.
+  /proc/ r,
+  /proc/{cpuinfo,meminfo,loadavg,stat,uptime,version} r,
+  /proc/sys/net/** r,
+  /proc/net/** r,
+  owner /proc/[0-9]*/** r,
+  owner /proc/{self,thread-self}/** r,
+  /sys/fs/cgroup/ r,
+  /sys/fs/cgroup/** r,
+  /sys/devices/system/cpu/** r,
+  /sys/class/net/** r,
+  /sys/devices/**/net/** r,
+  deny /proc/**/mem rwklx,
+  deny /proc/{kcore,keys,sysrq-trigger} rwklx,
+  deny /sys/** wklx,
+}
