@@ -10,7 +10,15 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -23,9 +31,9 @@ jobs:
           docker run --rm -v "$PWD/solidping-agent:/src:ro" -w /src \
             golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 \
             go test -v ./...
-      - name: Build and test amd64 image
+      - name: Build and smoke-test native image
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
         run: |
-          docker build --platform linux/amd64 -t solidping-ha:test solidping-agent
+          docker build --platform "linux/$TARGET_ARCH" -t solidping-ha:test solidping-agent
           bash tests/smoke.sh
-      - name: Build arm64 image
-        run: docker buildx build --platform linux/arm64 --load -t solidping-ha:arm64 solidping-agent
