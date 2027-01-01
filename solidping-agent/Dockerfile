@@ -8,7 +8,7 @@ COPY go.mod main.go ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -buildvcs=false -trimpath -ldflags="-s -w" -o /launcher .
 
 # Keep the published upstream binary, its ICMP file capability, CA store and tzdata.
-FROM ghcr.io/solidping/solidping:0.80.0@sha256:c0f1fc53e7f24638f079466ab20a6ba55e88e4fb013e7f7b03234952ea9cdc24
+FROM ghcr.io/solidping/solidping:0.81.0@sha256:472d75c7913b8312556e4bca18a330977ca23290c840a29e885a76f77c5a0e78
 COPY --from=launcher /launcher /app/ha-agent-launcher
 # The app's own Supervisor data mount is root-owned. The launcher prepares only
 # its private state subdirectory and drops privileges before executing SolidPing.

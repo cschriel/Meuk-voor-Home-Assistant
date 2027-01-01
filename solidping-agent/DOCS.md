@@ -1,6 +1,6 @@
 # SolidPing Agent
 
-This app is experimental. It installs the unmodified SolidPing 0.80.0 image with a small open-source launcher; it does not install a server, database service or dashboard.
+This app is experimental. It installs the unmodified SolidPing 0.81.0 image with a small open-source launcher; it does not install a server, database service or dashboard.
 
 ## Before starting
 
@@ -31,4 +31,4 @@ Back up the app before upgrading. Its private data and server binding contain id
 
 The app uses SolidPing's loopback healthcheck. A connection to the server is healthy; a disconnected agent becomes unhealthy rather than remaining in Starting. No host port is published. If updating from an earlier package stuck in Starting, use the app Stop/Update commands (or `ha apps stop <slug>` in the Terminal) without deleting its data. The app logs show the agent's connection state; authentication and connectivity are confirmed in the SolidPing dashboard. Before reporting a problem, remove tokens, private URLs, addresses, identity material, and other personal data. For upstream behavior see the [SolidPing private locations guide](https://docs.solidping.io/features/private-locations). For packaging issues use this repository's issue tracker.
 
-Binary source: [SolidPing v0.80.0](https://github.com/solidping/solidping/tree/v0.80.0), including the upstream Dockerfile and source code. The underlying application is not modified.
+Binary source: [SolidPing v0.81.0](https://github.com/solidping/solidping/tree/v0.81.0), including the upstream Dockerfile and source code. The underlying application is not modified.

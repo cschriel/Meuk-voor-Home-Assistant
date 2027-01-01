@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.81.0
+
+- Update pinned upstream SolidPing to [0.81.0](https://github.com/solidping/solidping/releases/tag/v0.81.0) for amd64 and aarch64.
+- Upstream results identify the private agent that ran a check, and private locations improve routing when agents have different allowed networks.
+- Preserve the existing AppArmor profile, isolated state, healthcheck, permissions and launcher.
+
 ## 0.80.0.3
 
 - Add an enforced, app-specific AppArmor profile restricting execution, file access and capabilities while preserving network checks.
