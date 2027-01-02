@@ -14,7 +14,7 @@ The repository is public; the project is personal. There is no commercial operat
 | --- | --- | --- | --- |
 | [SolidPing Agent](solidping-agent/) | 0.81.0 | [0.81.0](https://github.com/solidping/solidping/releases/tag/v0.81.0) | Experimental |
 
-Yes. One app. We prefer to call this a carefully curated portfolio.
+Yes. One app. We prefer to call this a carefully curated portfolio. Market saturation is not currently a concern.
 
 ### SolidPing Agent
 
@@ -34,7 +34,7 @@ https://github.com/cschriel/Meuk-voor-Home-Assistant
 
 Select **SolidPing Agent**, install it and open its **Configuration** tab. Supported architectures are amd64 and aarch64. The app builds locally from pinned upstream images.
 
-The onboarding department would like to congratulate you on successfully navigating four menu items.
+The onboarding department would like to congratulate you on successfully navigating four menu items. Your certification will not be arriving in the post.
 
 ## Configuration
 
@@ -44,13 +44,13 @@ The onboarding department would like to congratulate you on successfully navigat
 4. Save, start the app and confirm the agent is online in the intended private location in SolidPing.
 5. Clear the consumed enrollment token, save and restart. Confirm the same agent reconnects.
 
-See the [complete configuration guide](solidping-agent/DOCS.md) for private locations, network permissions, troubleshooting and recovery. Keep credentials and enrollment data out of issue reports. It turns out that the word “private” is not just decorative.
+See the [complete configuration guide](solidping-agent/DOCS.md) for private locations, network permissions, troubleshooting and recovery. Keep credentials and enrollment data out of issue reports. It turns out that the word “private” is not just decorative. If you have accidentally published your token, please rotate it rather than submitting a feature request for time travel.
 
 ## Security and limitations
 
 The package intentionally does not request host networking, full host access, Docker access, Home Assistant or Supervisor API access, discovery, ingress or published ports. It runs the upstream agent as an unprivileged user under a custom AppArmor profile. The only explicitly requested additional Linux capability is NET_RAW for ICMP checks.
 
-Keep **Protection mode** enabled. The expected security rating is 7 out of 8 when AppArmor is enforcing. Dropping ICMP support to obtain a more aesthetically pleasing number is not the objective.
+Keep **Protection mode** enabled. Root access is not a troubleshooting technique, despite what the internet may have told you. The expected security rating is 7 out of 8 when AppArmor is enforcing. Dropping ICMP support to obtain a more aesthetically pleasing number is not the objective.
 
 Only enroll with a SolidPing organization that you trust to check the networks you allow. Keep independent monitoring outside your Home Assistant host.
 
@@ -60,19 +60,19 @@ The agent image is pinned to an upstream release; in-place self-updates are disa
 
 App backups contain the agent identity and server binding. Protect them, and do not run the original and a restored copy at the same time. An agent is not meant to have an existential crisis.
 
-CI validates the app metadata, runs launcher unit tests, builds both target architectures and runs isolated Docker smoke tests. Real hardware enrollment remains an acceptance check for experimental releases. A green check mark is encouraging, not a certificate issued by the Ministry of Everything Definitely Works.
+CI validates the app metadata, runs launcher unit tests, builds both target architectures and runs isolated Docker smoke tests. Real hardware enrollment remains an acceptance check for experimental releases. A green check mark is encouraging, not a certificate issued by the Ministry of Everything Definitely Works. The testing department consists of the same person as the development department, but sometimes in a different chair. If an update is not needed, I reserve the radical right to leave things alone.
 
 ## Warranty, support and other imaginary departments
 
-Warranty: up to the front door. As with the Umbrel store, there is no front door.
+Warranty: up to the front door. If your front door is controlled by Home Assistant and the automation stops working, please do not interpret this as an extension of the warranty. There is still no warranty.
 
-This is an experimental hobby project provided as-is, without guarantees of compatibility, security, availability, reliability or fitness for your particular purpose. Use it at your own risk, keep backups and don't rely on it as the sole means of monitoring anything critical.
+This is an experimental hobby project provided as-is, without guarantees of compatibility, security, availability, reliability or fitness for your particular purpose. Use it at your own risk, keep backups and don't rely on it as the sole means of monitoring anything critical. If deploying it requires you to call a meeting with the insurance company, this is probably not the app for you.
 
-There is no SLA, no support hotline and no dedicated incident response team. There is one person with a GitHub account, a coffee habit and the occasional realisation that home automation was supposed to make life easier.
+There is no SLA, no support hotline and no dedicated incident response team. There is one person with a GitHub account, a coffee habit and the occasional realisation that home automation was supposed to make life easier. Estimated support response time: somewhere between the next cup of coffee and the heat death of the universe.
 
 For packaging issues, [open an issue](https://github.com/cschriel/Meuk-voor-Home-Assistant/issues) with your Home Assistant OS version, architecture, app version and sanitized logs. For upstream behavior, refer to the [SolidPing documentation](https://docs.solidping.io/features/private-locations). Never include enrollment tokens, agent identities, private URLs or other secrets.
 
-Useful pull requests are welcome. Meetings to discuss the possibility of scheduling a meeting are not.
+Useful pull requests are welcome. Feature requests may be carefully assessed, prioritised and eventually forgotten in accordance with our comprehensive governance framework. Meetings to discuss the possibility of scheduling a meeting are not welcome.
 
 ## Credit and licence
 
